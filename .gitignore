@@ -27,6 +27,7 @@ htmlcov/
 .vscode/
 .idea/
 *.swp
+pyrefly.toml
 
 # Log locali
 *.log

@@ -36,7 +36,7 @@ async def predict(payload: ReviewRequest) -> ReviewResponse:
         #se la recensione è vuota, incrementa l'errore e solleva un'eccezione
         if not payload.review.strip():
             PREDICTION_ERRORS.labels(error_type="empty_review").inc()
-            raise HTTPException(status_code=400, detail="Review cannot be empty")
+            raise HTTPException(status_code=400, detail="La recensione non può essere vuota")
         sentiment, confidence = sentiment_model.predict(payload.review)
         PREDICTIONS_TOTAL.labels(sentiment=sentiment).inc()
         return ReviewResponse(sentiment=sentiment, confidence=confidence)
