@@ -8,4 +8,7 @@ __pycache__/
 .DS_Store
 pyrefly.toml
 monitoring/
+jenkins/
+Jenkinsfile
+docker-compose.yml
 README.md
